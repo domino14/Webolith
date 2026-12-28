@@ -25,7 +25,9 @@ import { useForm } from "@mantine/form";
 import { notifications } from "@mantine/notifications";
 import { useDisclosure } from "@mantine/hooks";
 import {
+  DEFAULT_MAX_INTERVAL_DAYS,
   FsrsSettingsFields,
+  validateMaxIntervalDays,
   validateRetentionPercent,
 } from "./fsrs_settings";
 
@@ -34,6 +36,7 @@ interface DeckFormValues {
   useCustomFsrs: boolean;
   retentionPercent: number;
   enableShortTerm: boolean;
+  maxIntervalDays: number;
 }
 
 interface DeckFormModalProps {
@@ -65,6 +68,7 @@ function DeckFormModal({
       useCustomFsrs: false,
       retentionPercent: 90,
       enableShortTerm: false,
+      maxIntervalDays: DEFAULT_MAX_INTERVAL_DAYS,
     },
     validate: {
       name: (value) => {
@@ -91,6 +95,8 @@ function DeckFormModal({
         }
         return null;
       },
+      maxIntervalDays: (value, values) =>
+        values.useCustomFsrs ? validateMaxIntervalDays(value) : null,
     },
   });
 
@@ -108,6 +114,10 @@ function DeckFormModal({
       enableShortTerm: hasCustomFsrs
         ? customScheduler === FsrsScheduler.SHORT_TERM
         : globalSchedulerSettings?.enableShortTerm ?? false,
+      // 0 if the deck uses the global maximum
+      maxIntervalDays:
+        deck?.fsrsParametersOverride?.maxIntervalDays ||
+        (globalSchedulerSettings?.maxIntervalDays ?? DEFAULT_MAX_INTERVAL_DAYS),
     });
     form.reset();
   }, [deck, globalSchedulerSettings]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -120,6 +130,7 @@ function DeckFormModal({
         scheduler: values.enableShortTerm
           ? FsrsScheduler.SHORT_TERM
           : FsrsScheduler.LONG_TERM,
+        maxIntervalDays: values.maxIntervalDays,
       });
     }
     await onSubmit(values.name.trim(), fsrsOverride, deck || undefined);
@@ -151,7 +162,7 @@ function DeckFormModal({
                 description={
                   form.values.useCustomFsrs
                     ? "This deck uses its own scheduling settings"
-                    : `Using global settings (${globalSchedulerSettings?.retentionPercent ?? 90}% retention, ${globalSchedulerSettings?.enableShortTerm ? "short-term" : "long-term"} scheduler)`
+                    : `Using global settings (${globalSchedulerSettings?.retentionPercent ?? 90}% retention, ${globalSchedulerSettings?.enableShortTerm ? "short-term" : "long-term"} scheduler, ${globalSchedulerSettings?.maxIntervalDays ?? DEFAULT_MAX_INTERVAL_DAYS} days maximum)`
                 }
                 checked={form.values.useCustomFsrs}
                 {...form.getInputProps("useCustomFsrs")}

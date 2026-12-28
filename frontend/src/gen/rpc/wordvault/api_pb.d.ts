@@ -1550,6 +1550,63 @@ export declare class GetWeeklyLeaderboardResponse_LeaderboardItem extends Messag
 }
 
 /**
+ * Exports every card the user has in a lexicon, in all decks.
+ *
+ * @generated from message wordvault.ExportCardsRequest
+ */
+export declare class ExportCardsRequest extends Message<ExportCardsRequest> {
+  /**
+   * @generated from field: string lexicon = 1;
+   */
+  lexicon: string;
+
+  constructor(data?: PartialMessage<ExportCardsRequest>);
+
+  static readonly runtime: typeof proto3;
+  static readonly typeName = "wordvault.ExportCardsRequest";
+  static readonly fields: FieldList;
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportCardsRequest;
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportCardsRequest;
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportCardsRequest;
+
+  static equals(a: ExportCardsRequest | PlainMessage<ExportCardsRequest> | undefined, b: ExportCardsRequest | PlainMessage<ExportCardsRequest> | undefined): boolean;
+}
+
+/**
+ * @generated from message wordvault.ExportCardsResponse
+ */
+export declare class ExportCardsResponse extends Message<ExportCardsResponse> {
+  /**
+   * A UTF-8 CSV file with a header row.
+   *
+   * @generated from field: bytes csv = 1;
+   */
+  csv: Uint8Array;
+
+  /**
+   * @generated from field: uint32 num_cards = 2;
+   */
+  numCards: number;
+
+  constructor(data?: PartialMessage<ExportCardsResponse>);
+
+  static readonly runtime: typeof proto3;
+  static readonly typeName = "wordvault.ExportCardsResponse";
+  static readonly fields: FieldList;
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportCardsResponse;
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportCardsResponse;
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportCardsResponse;
+
+  static equals(a: ExportCardsResponse | PlainMessage<ExportCardsResponse> | undefined, b: ExportCardsResponse | PlainMessage<ExportCardsResponse> | undefined): boolean;
+}
+
+/**
  * @generated from message wordvault.FsrsParameters
  */
 export declare class FsrsParameters extends Message<FsrsParameters> {
@@ -1562,6 +1619,15 @@ export declare class FsrsParameters extends Message<FsrsParameters> {
    * @generated from field: double request_retention = 2;
    */
   requestRetention: number;
+
+  /**
+   * The longest a card can go before it's shown again, in days (1 to 36500).
+   * When editing, 0 means "not given": the account's parameters keep their
+   * current value, and a deck uses the account's.
+   *
+   * @generated from field: uint32 max_interval_days = 3;
+   */
+  maxIntervalDays: number;
 
   constructor(data?: PartialMessage<FsrsParameters>);
 

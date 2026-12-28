@@ -590,6 +590,29 @@ export const GetWeeklyLeaderboardResponse_LeaderboardItem = /*@__PURE__*/ proto3
 );
 
 /**
+ * Exports every card the user has in a lexicon, in all decks.
+ *
+ * @generated from message wordvault.ExportCardsRequest
+ */
+export const ExportCardsRequest = /*@__PURE__*/ proto3.makeMessageType(
+  "wordvault.ExportCardsRequest",
+  () => [
+    { no: 1, name: "lexicon", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ],
+);
+
+/**
+ * @generated from message wordvault.ExportCardsResponse
+ */
+export const ExportCardsResponse = /*@__PURE__*/ proto3.makeMessageType(
+  "wordvault.ExportCardsResponse",
+  () => [
+    { no: 1, name: "csv", kind: "scalar", T: 12 /* ScalarType.BYTES */ },
+    { no: 2, name: "num_cards", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+  ],
+);
+
+/**
  * @generated from message wordvault.FsrsParameters
  */
 export const FsrsParameters = /*@__PURE__*/ proto3.makeMessageType(
@@ -597,6 +620,7 @@ export const FsrsParameters = /*@__PURE__*/ proto3.makeMessageType(
   () => [
     { no: 1, name: "scheduler", kind: "enum", T: proto3.getEnumType(FsrsScheduler) },
     { no: 2, name: "request_retention", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 3, name: "max_interval_days", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
   ],
 );
 

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AddCardsRequest, AddCardsResponse, AddDeckRequest, AddDeckResponse, AddStudyPlanBatchRequest, AddStudyPlanBatchResponse, AddStudyPlanRequest, AddStudyPlanResponse, BatchScoreCardsRequest, BatchScoreCardsResponse, CardCountResponse, Cards, DeleteDeckRequest, DeleteDeckResponse, DeleteFromDeckRequest, DeleteRequest, DeleteResponse, DeleteStudyPlanRequest, DeleteStudyPlanResponse, EditDeckRequest, EditDeckResponse, EditFsrsParametersRequest, EditFsrsParametersResponse, EditLastScoreRequest, EditStudyPlanRequest, EditStudyPlanResponse, GetCardCountByDeckRequest, GetCardCountByDeckResponse, GetCardCountRequest, GetCardInfoRequest, GetDailyLeaderboardRequest, GetDailyLeaderboardResponse, GetDailyProgressByDeckRequest, GetDailyProgressByDeckResponse, GetDailyProgressRequest, GetDailyProgressResponse, GetDecksRequest, GetDecksResponse, GetFsrsParametersRequest, GetFsrsParametersResponse, GetNextScheduledRequest, GetSingleNextScheduledRequest, GetSingleNextScheduledResponse, GetStudyPlanProgressRequest, GetStudyPlanProgressResponse, GetStudyPlansRequest, GetStudyPlansResponse, GetWeeklyLeaderboardRequest, GetWeeklyLeaderboardResponse, MoveCardsRequest, MoveCardsResponse, NextScheduledBreakdown, NextScheduledCountByDeckRequest, NextScheduledCountByDeckResponse, NextScheduledCountRequest, PostponeRequest, PostponeResponse, PreviewFsrsUpgradeRequest, PreviewFsrsUpgradeResponse, ScoreCardRequest, ScoreCardResponse, ScoreCardsRequest, ScoreCardsResponse, UpgradeFsrsRequest, UpgradeFsrsResponse } from "./api_pb.js";
+import { AddCardsRequest, AddCardsResponse, AddDeckRequest, AddDeckResponse, AddStudyPlanBatchRequest, AddStudyPlanBatchResponse, AddStudyPlanRequest, AddStudyPlanResponse, BatchScoreCardsRequest, BatchScoreCardsResponse, CardCountResponse, Cards, DeleteDeckRequest, DeleteDeckResponse, DeleteFromDeckRequest, DeleteRequest, DeleteResponse, DeleteStudyPlanRequest, DeleteStudyPlanResponse, EditDeckRequest, EditDeckResponse, EditFsrsParametersRequest, EditFsrsParametersResponse, EditLastScoreRequest, EditStudyPlanRequest, EditStudyPlanResponse, ExportCardsRequest, ExportCardsResponse, GetCardCountByDeckRequest, GetCardCountByDeckResponse, GetCardCountRequest, GetCardInfoRequest, GetDailyLeaderboardRequest, GetDailyLeaderboardResponse, GetDailyProgressByDeckRequest, GetDailyProgressByDeckResponse, GetDailyProgressRequest, GetDailyProgressResponse, GetDecksRequest, GetDecksResponse, GetFsrsParametersRequest, GetFsrsParametersResponse, GetNextScheduledRequest, GetSingleNextScheduledRequest, GetSingleNextScheduledResponse, GetStudyPlanProgressRequest, GetStudyPlanProgressResponse, GetStudyPlansRequest, GetStudyPlansResponse, GetWeeklyLeaderboardRequest, GetWeeklyLeaderboardResponse, MoveCardsRequest, MoveCardsResponse, NextScheduledBreakdown, NextScheduledCountByDeckRequest, NextScheduledCountByDeckResponse, NextScheduledCountRequest, PostponeRequest, PostponeResponse, PreviewFsrsUpgradeRequest, PreviewFsrsUpgradeResponse, ScoreCardRequest, ScoreCardResponse, ScoreCardsRequest, ScoreCardsResponse, UpgradeFsrsRequest, UpgradeFsrsResponse } from "./api_pb.js";
 import { MethodIdempotency, MethodKind } from "@bufbuild/protobuf";
 
 /**
@@ -160,6 +160,16 @@ export declare const WordVaultService: {
       readonly I: typeof DeleteFromDeckRequest,
       readonly O: typeof DeleteResponse,
       readonly kind: MethodKind.Unary,
+    },
+    /**
+     * @generated from rpc wordvault.WordVaultService.ExportCards
+     */
+    readonly exportCards: {
+      readonly name: "ExportCards",
+      readonly I: typeof ExportCardsRequest,
+      readonly O: typeof ExportCardsResponse,
+      readonly kind: MethodKind.Unary,
+      readonly idempotency: MethodIdempotency.NoSideEffects,
     },
     /**
      * @generated from rpc wordvault.WordVaultService.GetDailyProgress

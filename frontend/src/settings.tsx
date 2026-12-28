@@ -13,10 +13,13 @@ import { FsrsScheduler } from "./gen/rpc/wordvault/api_pb";
 import { WordVaultService } from "./gen/rpc/wordvault/api_connect";
 import { PromiseClient } from "@connectrpc/connect";
 import {
+  DEFAULT_MAX_INTERVAL_DAYS,
   FsrsSettingsFields,
+  validateMaxIntervalDays,
   validateRetentionPercent,
 } from "./fsrs_settings";
 import FsrsUpgrade from "./fsrs_upgrade";
+import ExportCards from "./export_cards";
 
 const _submitFsrsSettingsAsync = async (
   wordVaultClient: PromiseClient<typeof WordVaultService>,
@@ -29,6 +32,7 @@ const _submitFsrsSettingsAsync = async (
         scheduler: values.enableShortTerm
           ? FsrsScheduler.SHORT_TERM
           : FsrsScheduler.LONG_TERM,
+        maxIntervalDays: values.maxIntervalDays,
       },
     });
     return true;
@@ -47,9 +51,11 @@ const Settings: React.FC = () => {
       simpleRatings: false,
       enableShortTerm: false,
       retentionPercent: 90,
+      maxIntervalDays: DEFAULT_MAX_INTERVAL_DAYS,
     },
     validate: {
       retentionPercent: validateRetentionPercent,
+      maxIntervalDays: validateMaxIntervalDays,
     },
   });
 
@@ -116,6 +122,7 @@ const Settings: React.FC = () => {
           setSchedulerSettings({
             enableShortTerm: values.enableShortTerm,
             retentionPercent: values.retentionPercent,
+            maxIntervalDays: values.maxIntervalDays,
           });
         })}
       >
@@ -232,6 +239,7 @@ const Settings: React.FC = () => {
         </Button>
       </form>
       <FsrsUpgrade />
+      <ExportCards />
     </div>
   );
 };
