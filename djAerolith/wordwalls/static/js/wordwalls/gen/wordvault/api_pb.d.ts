@@ -1550,7 +1550,8 @@ export declare class GetWeeklyLeaderboardResponse_LeaderboardItem extends Messag
 }
 
 /**
- * Exports every card the user has in a lexicon, in all decks.
+ * Exports every card the user has in a lexicon, in all decks, a page at a
+ * time. The pages' csv fields, joined together, are the whole file.
  *
  * @generated from message wordvault.ExportCardsRequest
  */
@@ -1559,6 +1560,21 @@ export declare class ExportCardsRequest extends Message<ExportCardsRequest> {
    * @generated from field: string lexicon = 1;
    */
   lexicon: string;
+
+  /**
+   * Add a review_history column: a JSON array with an object per review,
+   * oldest first.
+   *
+   * @generated from field: bool include_review_history = 2;
+   */
+  includeReviewHistory: boolean;
+
+  /**
+   * Empty for the first page, then the previous response's next_page_token.
+   *
+   * @generated from field: string page_token = 3;
+   */
+  pageToken: string;
 
   constructor(data?: PartialMessage<ExportCardsRequest>);
 
@@ -1580,16 +1596,25 @@ export declare class ExportCardsRequest extends Message<ExportCardsRequest> {
  */
 export declare class ExportCardsResponse extends Message<ExportCardsResponse> {
   /**
-   * A UTF-8 CSV file with a header row.
+   * UTF-8 CSV. Only the first page has the header row.
    *
    * @generated from field: bytes csv = 1;
    */
   csv: Uint8Array;
 
   /**
+   * The number of cards in this page.
+   *
    * @generated from field: uint32 num_cards = 2;
    */
   numCards: number;
+
+  /**
+   * Empty if this is the last page.
+   *
+   * @generated from field: string next_page_token = 3;
+   */
+  nextPageToken: string;
 
   constructor(data?: PartialMessage<ExportCardsResponse>);
 

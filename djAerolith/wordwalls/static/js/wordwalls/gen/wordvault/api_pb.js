@@ -590,7 +590,8 @@ export const GetWeeklyLeaderboardResponse_LeaderboardItem = /*@__PURE__*/ proto3
 );
 
 /**
- * Exports every card the user has in a lexicon, in all decks.
+ * Exports every card the user has in a lexicon, in all decks, a page at a
+ * time. The pages' csv fields, joined together, are the whole file.
  *
  * @generated from message wordvault.ExportCardsRequest
  */
@@ -598,6 +599,8 @@ export const ExportCardsRequest = /*@__PURE__*/ proto3.makeMessageType(
   "wordvault.ExportCardsRequest",
   () => [
     { no: 1, name: "lexicon", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "include_review_history", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 3, name: "page_token", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ],
 );
 
@@ -609,6 +612,7 @@ export const ExportCardsResponse = /*@__PURE__*/ proto3.makeMessageType(
   () => [
     { no: 1, name: "csv", kind: "scalar", T: 12 /* ScalarType.BYTES */ },
     { no: 2, name: "num_cards", kind: "scalar", T: 13 /* ScalarType.UINT32 */ },
+    { no: 3, name: "next_page_token", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ],
 );
 
