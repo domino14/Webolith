@@ -9,6 +9,7 @@ import {
 
 import { createConnectTransport } from "@connectrpc/connect-web";
 import { LoginState } from "./constants";
+import { DEFAULT_MAX_INTERVAL_DAYS } from "./fsrs_settings";
 import { WordVaultService } from "./gen/rpc/wordvault/api_connect";
 import {
   Code,
@@ -61,6 +62,7 @@ export type DisplaySettings = {
 export type SchedulerSettings = {
   retentionPercent: number;
   enableShortTerm: boolean;
+  maxIntervalDays: number;
 };
 
 const loc = window.location;
@@ -169,6 +171,7 @@ const initialContext: AppContextType = {
   schedulerSettings: {
     retentionPercent: 95,
     enableShortTerm: false,
+    maxIntervalDays: DEFAULT_MAX_INTERVAL_DAYS,
   },
   setSchedulerSettings: () => {},
   wordVaultClient: null,
@@ -354,6 +357,8 @@ export const AppContextProvider: React.FC<AppProviderProps> = ({
             retentionPercent: response.parameters.requestRetention * 100,
             enableShortTerm:
               response.parameters.scheduler === FsrsScheduler.SHORT_TERM,
+            maxIntervalDays:
+              response.parameters.maxIntervalDays || DEFAULT_MAX_INTERVAL_DAYS,
           });
         }
       } catch (error) {

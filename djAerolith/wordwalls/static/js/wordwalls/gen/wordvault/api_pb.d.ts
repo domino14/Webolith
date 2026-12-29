@@ -1550,6 +1550,88 @@ export declare class GetWeeklyLeaderboardResponse_LeaderboardItem extends Messag
 }
 
 /**
+ * Exports every card the user has in a lexicon, in all decks, a page at a
+ * time. The pages' csv fields, joined together, are the whole file.
+ *
+ * @generated from message wordvault.ExportCardsRequest
+ */
+export declare class ExportCardsRequest extends Message<ExportCardsRequest> {
+  /**
+   * @generated from field: string lexicon = 1;
+   */
+  lexicon: string;
+
+  /**
+   * Add a review_history column: a JSON array with an object per review,
+   * oldest first.
+   *
+   * @generated from field: bool include_review_history = 2;
+   */
+  includeReviewHistory: boolean;
+
+  /**
+   * Empty for the first page, then the previous response's next_page_token.
+   *
+   * @generated from field: string page_token = 3;
+   */
+  pageToken: string;
+
+  constructor(data?: PartialMessage<ExportCardsRequest>);
+
+  static readonly runtime: typeof proto3;
+  static readonly typeName = "wordvault.ExportCardsRequest";
+  static readonly fields: FieldList;
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportCardsRequest;
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportCardsRequest;
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportCardsRequest;
+
+  static equals(a: ExportCardsRequest | PlainMessage<ExportCardsRequest> | undefined, b: ExportCardsRequest | PlainMessage<ExportCardsRequest> | undefined): boolean;
+}
+
+/**
+ * @generated from message wordvault.ExportCardsResponse
+ */
+export declare class ExportCardsResponse extends Message<ExportCardsResponse> {
+  /**
+   * UTF-8 CSV. Only the first page has the header row.
+   *
+   * @generated from field: bytes csv = 1;
+   */
+  csv: Uint8Array;
+
+  /**
+   * The number of cards in this page.
+   *
+   * @generated from field: uint32 num_cards = 2;
+   */
+  numCards: number;
+
+  /**
+   * Empty if this is the last page.
+   *
+   * @generated from field: string next_page_token = 3;
+   */
+  nextPageToken: string;
+
+  constructor(data?: PartialMessage<ExportCardsResponse>);
+
+  static readonly runtime: typeof proto3;
+  static readonly typeName = "wordvault.ExportCardsResponse";
+  static readonly fields: FieldList;
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ExportCardsResponse;
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ExportCardsResponse;
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ExportCardsResponse;
+
+  static equals(a: ExportCardsResponse | PlainMessage<ExportCardsResponse> | undefined, b: ExportCardsResponse | PlainMessage<ExportCardsResponse> | undefined): boolean;
+}
+
+/**
  * @generated from message wordvault.FsrsParameters
  */
 export declare class FsrsParameters extends Message<FsrsParameters> {
@@ -1562,6 +1644,15 @@ export declare class FsrsParameters extends Message<FsrsParameters> {
    * @generated from field: double request_retention = 2;
    */
   requestRetention: number;
+
+  /**
+   * The longest a card can go before it's shown again, in days (1 to 36500).
+   * When editing, 0 means "not given": the account's parameters keep their
+   * current value, and a deck uses the account's.
+   *
+   * @generated from field: uint32 max_interval_days = 3;
+   */
+  maxIntervalDays: number;
 
   constructor(data?: PartialMessage<FsrsParameters>);
 
