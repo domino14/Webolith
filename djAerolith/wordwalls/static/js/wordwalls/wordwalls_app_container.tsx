@@ -9,6 +9,7 @@ import { ajaxUtils } from './ajax_utils';
 import * as Immutable from 'immutable';
 
 import backgroundURL, { getAppropriateBackground } from './background';
+import { calculateBoardDimensions } from './board_dimensions';
 import Styling from './style';
 import Presence from './presence';
 import WordwallsGame from './wordwalls_game';
@@ -130,6 +131,7 @@ function WordwallsAppContainer({
   const [currentHost] = useState(initialCurrentHost);
   const [lexicon, setLexiconState] = useState(initialLexicon);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [windowHeight, setWindowHeight] = useState(window.innerHeight);
   // Whether we've checked for a round to resume after a page load.
   const [resumeChecked, setResumeChecked] = useState(initialTablenum === 0);
 
@@ -143,6 +145,7 @@ function WordwallsAppContainer({
 
   const handleResize = useCallback(() => {
     setWindowWidth(window.innerWidth);
+    setWindowHeight(window.innerHeight);
   }, []);
 
   const tableUrl = useCallback(
@@ -806,30 +809,13 @@ function WordwallsAppContainer({
     tablenum,
   ]);
 
-  // Calculate board width, height, grid dimensions from window
-  // dimensions.
-  // This is the size of a question in pixels. We should make these
-  // dynamic later to allow users to zoom in, etc.
-  const questionWidth = 176;
-  const questionHeight = 30;
-  let boardGridWidth: number;
-  let boardGridHeight = 13;
-  // Magic numbers; if we modify these we'll have to figure something out.
-  if (windowWidth < 768) {
-    // We take up 100%.
-    boardGridWidth = Math.max(Math.floor(windowWidth / questionWidth), 1);
-  } else if (windowWidth < 992) {
-    // This gets tricky because the UserBox component gets in the way.
-    boardGridWidth = 3;
-  } else if (windowWidth < 1200) {
-    boardGridWidth = 4;
-  } else {
-    boardGridWidth = 5;
-    boardGridHeight = 10;
-  }
-
-  const boardWidth = questionWidth * boardGridWidth;
-  const boardHeight = questionHeight * boardGridHeight;
+  // Calculate board width, height, and grid dimensions from viewport size.
+  const {
+    boardWidth,
+    boardHeight,
+    boardGridWidth,
+    boardGridHeight,
+  } = calculateBoardDimensions(windowWidth, windowHeight);
   game.setMaxOnScreenQuestions(boardGridWidth * boardGridHeight);
   const containerClasses = 'wordwalls-app-container';
 
